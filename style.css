@@ -1,0 +1,64 @@
+:root{
+  --bg:#fffdf5; --fg:#111; --accent:#0b4a8f; --accent-fg:#fff;
+  --ok:#0a6b2d; --okbg:#e3f6e8; --soft:#8a4b00; --softbg:#fff1d6; --line:#222;
+}
+*{box-sizing:border-box}
+html{font-size:28px}
+body.size-2{font-size:1.2em}
+body.size-3{font-size:1.4em}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.6;font-size:1rem}
+body.size-2{font-size:33px}
+body.size-3{font-size:39px}
+.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.4em .8em;z-index:9}
+.skip:focus{left:0}
+:focus-visible{outline:5px solid #ff9800;outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;padding:.5rem 1rem;background:var(--accent);color:#fff}
+.top h1{margin:0;font-size:1.1em}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;cursor:pointer;color:var(--fg);background:#fff;border:3px solid var(--line);border-radius:14px;padding:.4em .8em;min-height:48px}
+.tool{font-size:.75em;min-height:56px}
+.tool[aria-pressed="true"]{background:#ffe27a}
+main{max-width:1000px;margin:0 auto;padding:1rem}
+.screen h2{font-size:1.25em;margin:.3em 0}
+.lead{margin:.3em 0 1em}
+.big{display:block;width:100%;min-height:96px;font-size:1.1em;font-weight:700;border-radius:20px;padding:.6em 1em;margin:.6em 0}
+.mid{min-height:64px;font-size:.8em;margin:.3em .3em .3em 0}
+.primary{background:var(--accent);color:var(--accent-fg);border-color:#001f40}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8em}
+.progress{display:flex;justify-content:space-between;font-size:.8em;font-weight:700;border-bottom:3px solid var(--line);padding-bottom:.2em}
+.hint{background:var(--softbg);border:3px dashed var(--soft);padding:.4em .8em;margin:.5em 0;font-size:.8em;border-radius:12px}
+.question{font-size:1.15em;font-weight:700;margin:.7em 0;background:#fff;border:3px solid var(--line);border-radius:16px;padding:.6em .8em}
+.opts{display:grid;gap:1.1rem}
+.opt{width:100%;min-height:110px;text-align:left;font-weight:700;font-size:1em;padding:.5em 1em;border-radius:20px;background:#fff;border:4px solid var(--accent);color:#00305f}
+.opt:hover{background:#eaf2fc}
+.opt .n{display:inline-block;min-width:1.6em;height:1.6em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--accent);color:#fff;margin-right:.5em}
+.opt[disabled]{cursor:default;opacity:1}
+.opt.correct{background:var(--okbg);border-color:var(--ok);color:#06471d}
+.opt.wrong{background:var(--softbg);border-color:var(--soft);color:#5c3000}
+.opt.dim{opacity:.55}
+.feedback{margin-top:1.1rem;border:4px solid var(--line);border-radius:18px;padding:.6em .9em;background:#fff}
+.feedback.good{border-color:var(--ok);background:var(--okbg)}
+.feedback.soft{border-color:var(--soft);background:var(--softbg)}
+.fb-title{font-weight:800;font-size:1.1em;margin:.1em 0}
+.fb-why{margin:.3em 0}
+.result{font-size:1.5em;font-weight:800;margin:.3em 0}
+.encourage{font-size:1em}
+.slogan{font-size:1.2em;font-weight:800;text-align:center;border:5px solid var(--accent);border-radius:20px;padding:.7em;margin:1em 0;background:#fff}
+.help{margin:1em 0;border:3px solid var(--line);border-radius:14px;padding:.4em .8em;background:#fff;font-size:.8em}
+.help summary{cursor:pointer;font-weight:700}
+.note{font-size:.75em;min-height:1.5em}
+footer{text-align:center;font-size:.55rem;padding:1rem;color:#333}
+code{background:#eee;padding:0 .2em}
+[hidden]{display:none!important}
+.card{display:none}
+@media (max-width:600px){html{font-size:24px}body.size-2{font-size:29px}body.size-3{font-size:34px}.top{padding:.4rem}}
+@media print{
+  .no-print,main,footer,.skip{display:none!important}
+  body{background:#fff}
+  .card{display:block!important;border:6px solid #000;border-radius:24px;padding:24pt;margin:0;font-size:22pt;page-break-inside:avoid}
+  .card h1{text-align:center;font-size:32pt;margin:0 0 12pt}
+  .card ol{padding-left:1.4em;margin:0}
+  .card li{font-weight:800;margin:10pt 0}
+  .cardfoot{margin-top:18pt;border-top:3px solid #000;padding-top:10pt;font-size:18pt}
+}
+@media (prefers-reduced-motion:no-preference){.opt,button{transition:background .15s}}

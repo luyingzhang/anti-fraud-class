@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社區防詐騙小學堂：長輩情境選擇題</title>
+<meta name="description" content="給長輩的防詐騙情境選擇題，大字、高對比、可主持模式，可離線使用。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="size-1">
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top no-print">
+  <h1>🛡️ 防詐騙小學堂</h1>
+  <div class="tools" role="group" aria-label="顯示與聲音設定">
+    <button type="button" id="btnSize" class="tool" aria-label="切換字體大小">字更大</button>
+    <button type="button" id="btnSound" class="tool" aria-pressed="true">🔊 聲音：開</button>
+    <button type="button" id="btnHost" class="tool" aria-pressed="false">👥 主持模式：關</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 開始畫面 -->
+  <section id="screenStart" class="screen no-print-hide">
+    <h2>每輪 10 題，看情境、選答案</h2>
+    <p class="lead">遇到可疑的電話、簡訊或訊息，您會怎麼做？選完會有溫和的說明，答錯也沒關係，學到就是賺到。</p>
+    <button type="button" id="btnStart" class="big primary">開始玩</button>
+    <details class="help">
+      <summary>使用說明</summary>
+      <ul>
+        <li><strong>一般使用：</strong>直接點選三個大按鈕之一，或按鍵盤 1、2、3。</li>
+        <li><strong>主持模式：</strong>由志工操作。請長輩舉手表決，志工再點選多數人的答案。畫面會顯示提示。</li>
+        <li><strong>字更大：</strong>按右上角「字更大」，可在三種大小間切換。</li>
+        <li><strong>聲音：</strong>答對會有輕輕的提示音，可按「聲音」關閉。</li>
+        <li><strong>列印口訣小卡：</strong>按下方「列印口訣小卡」，會印成一頁。</li>
+        <li><strong>新增題目：</strong>用文字編輯器打開 <code>questions.js</code>，照格式複製一組題目修改即可。</li>
+        <li><strong>隱私：</strong>本網頁不蒐集任何個人資料，不連網。設定（字大小、聲音、主持模式）只存在這台裝置的瀏覽器裡。</li>
+      </ul>
+    </details>
+    <div class="row">
+      <button type="button" id="btnPrint" class="mid">🖨️ 列印口訣小卡</button>
+      <button type="button" id="btnClear" class="mid">清除本機設定</button>
+    </div>
+    <p id="clearMsg" class="note" role="status"></p>
+  </section>
+
+  <!-- 題目畫面 -->
+  <section id="screenQuiz" class="screen" hidden>
+    <div class="progress">
+      <span id="progText" aria-live="polite">第 1 / 10 題</span>
+      <span id="scoreText">答對 0 題</span>
+    </div>
+    <div id="hostHint" class="hint" hidden>👥 主持模式：請大家舉手表決，志工再點選多數人選的答案。</div>
+    <p id="qText" class="question"></p>
+    <div id="opts" class="opts" role="group" aria-label="請選擇答案"></div>
+    <div id="feedback" class="feedback" role="status" aria-live="assertive" hidden>
+      <p id="fbTitle" class="fb-title"></p>
+      <p id="fbWhy" class="fb-why"></p>
+      <button type="button" id="btnNext" class="big primary">下一題</button>
+    </div>
+  </section>
+
+  <!-- 結果畫面 -->
+  <section id="screenEnd" class="screen" hidden>
+    <h2>本輪結束！</h2>
+    <p class="result" id="resultText" tabindex="-1"></p>
+    <p class="encourage" id="resultMsg"></p>
+    <div class="slogan" id="slogan"></div>
+    <div class="row">
+      <button type="button" id="btnAgain" class="big primary">再玩一輪</button>
+      <button type="button" id="btnPrint2" class="mid">🖨️ 列印口訣小卡</button>
+    </div>
+  </section>
+</main>
+
+<!-- 列印用口訣小卡 -->
+<section id="card" class="card" aria-hidden="true">
+  <h1>防詐騙口訣小卡</h1>
+  <ol id="cardList"></ol>
+  <p class="cardfoot">遇到可疑來電，先掛掉，再問家人，也可撥 <strong>165</strong> 反詐騙專線（免費）</p>
+</section>
+
+<footer class="no-print">社區防詐騙小學堂 · 不蒐集個資、不需網路 · MIT License</footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
